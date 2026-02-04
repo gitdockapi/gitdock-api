@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription</title>
+</head>
+<body>
+<h2>Inscription Utilisateur</h2>
+<form id="registerForm">
+    <label>Username:</label><br>
+    <input type="text" id="username" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" id="email" required><br><br>
+
+    <label>Mot de passe:</label><br>
+    <input type="password" id="password" required><br><br>
+
+    <label>Prénom:</label><br>
+    <input type="text" id="firstName"><br><br>
+
+    <label>Nom:</label><br>
+    <input type="text" id="lastName"><br><br>
+
+    <button type="submit">S’inscrire</button>
+</form>
+
+<p id="response"></p>
+
+<script>
+    const form = document.getElementById("registerForm");
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const data = {
+            username: document.getElementById("username").value,
+            email: document.getElementById("email").value,
+            passwordHash: document.getElementById("password").value,
+            firstName: document.getElementById("firstName").value,
+            lastName: document.getElementById("lastName").value
+        };
+
+        const response = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.text();
+        document.getElementById("response").innerText = result;
+    });
+</script>
+</body>
+</html>
